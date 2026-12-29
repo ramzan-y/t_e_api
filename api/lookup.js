@@ -1,7 +1,6 @@
 // api/lookup.js — Vercel Serverless Function
 // /api/lookup?mode=callerid&number=923097508053
 // /api/lookup?mode=search&number=923097508053
-// number = digits only, country code included
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -24,7 +23,6 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'invalid number' });
   }
 
-  // country code detect
   const countryMap = {
     '92': '+92', '91': '+91', '966': '+966', '44': '+44',
     '1': '+1', '971': '+971', '880': '+880', '60': '+60', '62': '+62'
@@ -58,13 +56,15 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       ok: true,
+      developedBy: 'Ramzan Ahsan',
+      whatsapp: 'https://chat.whatsapp.com/BHX5wzdNBIs78i2HBPyJdh?s=cl&p=a&iam=2',
       number: fullNumber,
       route,
       name: data?.names?.[0] || 'Unknown',
+      names: data?.names || [],
+      entries: data?.entries || [],
       spam: data?.spam_text || 'Unknown',
-      carrier: data?.entries?.[0]?.carrier || null,
-      developedBy: 'Ramzan Ahsan',
-      whatsapp: 'https://chat.whatsapp.com/BHX5wzdNBIs78i2HBPyJdh?s=cl&p=a&iam=2'
+      carrier: data?.entries?.[0]?.carrier || null
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: 'lookup failed' });
