@@ -57,13 +57,13 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       ok: true,
+      developedBy: 'Ramzan Ahsan',
+      whatsapp: 'https://chat.whatsapp.com/BHX5wzdNBIs78i2HBPyJdh?s=cl&p=a&iam=2',
       number: fullNumber,
       route: 'truecaller',
       name: data?.names?.[0] || 'Unknown',
       spam: data?.spam_text || 'Unknown',
-      carrier: data?.entries?.[0]?.carrier || null,
-      developedBy: 'Ramzan Ahsan',
-      whatsapp: 'https://chat.whatsapp.com/BHX5wzdNBIs78i2HBPyJdh?s=cl&p=a&iam=2'
+      carrier: data?.entries?.[0]?.carrier || null
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: 'lookup failed' });
