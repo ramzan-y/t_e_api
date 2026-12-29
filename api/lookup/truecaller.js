@@ -1,6 +1,5 @@
 // api/lookup/truecaller.js — Vercel Serverless Function
 // /api/lookup/truecaller?number=923097508053
-// number = digits only, country code included
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -23,7 +22,6 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'invalid number' });
   }
 
-  // country code detect
   const countryMap = {
     '92': { dial: '+92', code: 'PK' },
     '91': { dial: '+91', code: 'IN' },
@@ -61,9 +59,7 @@ export default async function handler(req, res) {
       whatsapp: 'https://chat.whatsapp.com/BHX5wzdNBIs78i2HBPyJdh?s=cl&p=a&iam=2',
       number: fullNumber,
       route: 'truecaller',
-      name: data?.names?.[0] || 'Unknown',
-      spam: data?.spam_text || 'Unknown',
-      carrier: data?.entries?.[0]?.carrier || null
+      name: data?.names?.[0] || 'Unknown'
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: 'lookup failed' });
