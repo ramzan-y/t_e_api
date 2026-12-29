@@ -54,17 +54,24 @@ export default async function handler(req, res) {
     const r = await fetch(url);
     const data = await r.json().catch(() => ({}));
 
-    return res.status(200).json({
+    const base = {
       ok: true,
       developedBy: 'Ramzan Ahsan',
       whatsapp: 'https://chat.whatsapp.com/BHX5wzdNBIs78i2HBPyJdh?s=cl&p=a&iam=2',
       number: fullNumber,
-      route,
-      name: data?.names?.[0] || 'Unknown',
-      names: data?.names || [],
-      entries: data?.entries || [],
-      spam: data?.spam_text || 'Unknown',
-      carrier: data?.entries?.[0]?.carrier || null
+      route
+    };
+
+    if (mode === 'search') {
+      return res.status(200).json({
+        ...base,
+        names: data?.names || []
+      });
+    }
+
+    return res.status(200).json({
+      ...base,
+      name: data?.names?.[0] || 'Unknown'
     });
   } catch (err) {
     return res.status(500).json({ ok: false, error: 'lookup failed' });
